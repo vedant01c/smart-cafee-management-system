@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manager Command Console</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-dark">
+
+    <!-- Top Navigation Header -->
+    <header class="header-dark">
+        <div class="container-wide header-row" style="padding:0;">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-mug-hot"></i>
+                </div>
+                <div>
+                    <h1 class="title-lg" id="dashTenantName">Cafe Central</h1>
+                    <p class="subtitle-xs">Manager Command Console • Real-Time Monitor</p>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <span class="live-pill">
+                    <span class="pulse-dot"></span>
+                    Live Sync Active
+                </span>
+                <a href="#" id="linkHub" class="btn btn-slate">
+                    <i class="fa-solid fa-qrcode"></i>
+                    <span>QR Hub</span>
+                </a>
+                <a href="#" id="linkAdmin" class="btn btn-indigo">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Menu &amp; Table Admin</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-wide main-space">
+        <div id="dbErrorBanner" class="alert-db hidden"></div>
+
+        <!-- Analytics & Income Overview Cards -->
+        <section class="grid-4">
+            <div class="stat-card stat-card-emerald">
+                <div class="stat-head">
+                    <span class="stat-label" style="color:var(--emerald-400);">Total Income Today</span>
+                    <div class="stat-icon" style="background:rgba(16,185,129,0.2); color:var(--emerald-400);">
+                        <i class="fa-solid fa-wallet"></i>
+                    </div>
+                </div>
+                <h3 class="stat-value" id="statTotalIncome">$0.00</h3>
+                <p class="subtitle-xs" id="statPaidOrders">0 completed order(s)</p>
+            </div>
+
+            <div class="stat-card stat-card-amber">
+                <div class="stat-head">
+                    <span class="stat-label" style="color:var(--amber-400);">Pending Balance</span>
+                    <div class="stat-icon" style="background:rgba(245,158,11,0.2); color:var(--amber-400);">
+                        <i class="fa-solid fa-clock"></i>
+                    </div>
+                </div>
+                <h3 class="stat-value" style="color:var(--amber-400);" id="statPendingBalance">$0.00</h3>
+                <p class="subtitle-xs" id="statBillsRequested">0 bill(s) requested</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-head">
+                    <span class="stat-label" style="color:var(--indigo-400);">Avg Order Size</span>
+                    <div class="stat-icon" style="background:rgba(99,102,241,0.2); color:var(--indigo-400);">
+                        <i class="fa-solid fa-chart-line"></i>
+                    </div>
+                </div>
+                <h3 class="stat-value" id="statAvgOrder">$0.00</h3>
+                <p class="subtitle-xs">Average ticket per table</p>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-head">
+                    <span class="stat-label" style="color:var(--slate-300);">Table Occupancy</span>
+                    <div class="stat-icon" style="background:var(--slate-700); color:var(--slate-300);">
+                        <i class="fa-solid fa-chair"></i>
+                    </div>
+                </div>
+                <h3 class="stat-value" id="statOccupancy">0 / 0</h3>
+                <p class="subtitle-xs" id="statAvailableTables">0 tables available</p>
+            </div>
+        </section>
+
+        <!-- Live Visual Table Grid -->
+        <section style="display:flex; flex-direction:column; gap:1rem;">
+            <div>
+                <h2 class="title-lg" style="display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-border-all" style="color:var(--indigo-400);"></i>
+                    <span>Live Table Status Grid</span>
+                </h2>
+                <p class="subtitle-xs">Click any table card to inspect orders, view bill splits, and settle payments.</p>
+            </div>
+
+            <div class="grid-3" id="tableGrid"></div>
+        </section>
+
+        <!-- Daily Order Financial Audit & History Ledger -->
+        <section class="panel-dark">
+            <div class="panel-header">
+                <div>
+                    <h2 class="title-lg" style="display:flex; align-items:center; gap:0.5rem;">
+                        <i class="fa-solid fa-receipt" style="color:var(--emerald-400);"></i>
+                        <span>Daily Order History &amp; Income Ledger</span>
+                    </h2>
+                    <p class="subtitle-xs">Individual entries per order for full daily financial auditing and tracking.</p>
+                </div>
+
+                <div class="actions-row">
+                    <button onclick="filterOrderTable('ALL')" id="filterBtnALL" class="btn btn-emerald btn-sm">All Orders</button>
+                    <button onclick="filterOrderTable('PAID')" id="filterBtnPAID" class="btn btn-slate btn-sm">Paid Only</button>
+                    <button onclick="filterOrderTable('UNPAID')" id="filterBtnUNPAID" class="btn btn-slate btn-sm">Unpaid Pending</button>
+                </div>
+            </div>
+
+            <div class="table-scroll">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>Order #</th>
+                            <th>Table</th>
+                            <th>Timestamp</th>
+                            <th>Items Summary</th>
+                            <th>Payment Method</th>
+                            <th>Payment Status</th>
+                            <th style="text-align:right;">Total Amount</th>
+                            <th style="text-align:center;">Action</th>
+                        </tr>
+                    </thead>
+                    <tbody id="orderLedgerBody"></tbody>
+                </table>
+            </div>
+        </section>
+    </main>
+
+    <!-- Table Details & Settlement Modal -->
+    <div id="tableModal" class="modal-backdrop hidden">
+        <div class="modal-card">
+            <div class="modal-head">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-receipt" style="color:var(--emerald-400);"></i>
+                    <h3 class="title-lg" id="modalTableTitle">Table Details</h3>
+                </div>
+                <button onclick="closeModal()" class="icon-close">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="modalContent" style="display:flex; flex-direction:column; gap:0.75rem; font-size:0.75rem; color:var(--slate-300);"></div>
+
+            <div style="border-top:1px solid var(--slate-800); padding-top:1rem;">
+                <button id="settlePayBtn" onclick="markPaid()" class="btn btn-emerald btn-full">
+                    <i class="fa-solid fa-check"></i>
+                    <span>Mark Payment Done &amp; Clear Table</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/manager-dashboard.js"></script>
+</body>
+</html>

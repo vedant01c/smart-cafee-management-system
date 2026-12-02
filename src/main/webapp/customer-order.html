@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Menu - Order</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-light">
+
+    <!-- Header & Table Context Banner -->
+    <header class="header-light">
+        <div class="container-mobile header-row" style="padding:0;">
+            <div>
+                <h1 style="font-size:1.125rem; font-weight:700; color:var(--slate-900); line-height:1.25;" id="custTenantName">Cafe Central</h1>
+                <div style="display:flex; align-items:center; gap:0.5rem; margin-top:0.2rem;">
+                    <span style="background:var(--emerald-100); color:var(--emerald-700); font-size:0.75rem; font-weight:600; padding:0.15rem 0.55rem; border-radius:9999px; display:inline-flex; align-items:center; gap:0.3rem;">
+                        <i class="fa-solid fa-qrcode" style="font-size:0.65rem;"></i>
+                        <span id="custTableNumber">Table</span>
+                    </span>
+                    <span style="font-size:0.75rem; color:var(--slate-500);" id="custTableCap">Cap: 4 seats</span>
+                </div>
+            </div>
+            <a href="#" id="viewActiveBillBtn" class="hidden" style="background:var(--indigo-50); border:1px solid #c7d2fe; color:var(--indigo-700); font-size:0.75rem; font-weight:600; padding:0.4rem 0.75rem; border-radius:0.75rem; display:inline-flex; align-items:center; gap:0.35rem;">
+                <i class="fa-solid fa-receipt"></i> View Active Bill
+            </a>
+        </div>
+    </header>
+
+    <!-- Category Tabs Navigation -->
+    <nav class="cat-nav">
+        <div class="cat-tabs" id="categoryTabs"></div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="container-mobile" style="padding-top:1rem; display:flex; flex-direction:column; gap:1.5rem;">
+        <!-- Active Order Status Banner -->
+        <div id="activeOrderBanner" class="active-order-banner hidden">
+            <div>
+                <p style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.05em; font-weight:600; opacity:0.9;">Current Order Status</p>
+                <h3 style="font-size:1rem; font-weight:700; display:flex; align-items:center; gap:0.45rem; margin-top:0.15rem;">
+                    <i class="fa-solid fa-fire-burner"></i>
+                    <span id="activeOrderStatusText">PREPARING</span>
+                </h3>
+                <p style="font-size:0.75rem; margin-top:0.2rem; opacity:0.95;" id="activeOrderMeta"></p>
+            </div>
+            <a href="#" id="trackSplitBillBtn" class="banner-cta">Track &amp; Split Bill</a>
+        </div>
+
+        <!-- Menu Sections -->
+        <div id="menuSections" style="display:flex; flex-direction:column; gap:1.5rem;">
+            <p style="text-align:center; color:var(--slate-500); font-size:0.8rem; padding:2rem 0;">Loading menu...</p>
+        </div>
+    </main>
+
+    <!-- Floating Sticky Cart Footer Bar -->
+    <div id="cartBar" class="cart-bar hidden">
+        <div class="container-mobile" style="padding:0; display:flex; align-items:center; justify-content:space-between;">
+            <div>
+                <p style="font-size:0.75rem; color:var(--slate-400);" id="cartCountLabel">0 items selected</p>
+                <p style="font-size:1rem; font-weight:700; color:var(--emerald-400);" id="cartTotalLabel">$0.00</p>
+            </div>
+            <button onclick="toggleCartDrawer(true)" class="btn btn-emerald" style="padding:0.65rem 1.2rem;">
+                <span>View Cart &amp; Place Order</span>
+                <i class="fa-solid fa-arrow-right"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Cart Drawer Modal -->
+    <div id="cartDrawer" class="drawer-backdrop hidden">
+        <div class="drawer-sheet">
+            <div style="display:flex; align-items:center; justify-content:space-between; border-bottom:1px solid var(--slate-100); padding-bottom:0.75rem;">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-basket-shopping" style="color:var(--emerald-600); font-size:1.1rem;"></i>
+                    <h3 style="font-size:1rem; font-weight:700; color:var(--slate-900);">Your Table Cart</h3>
+                </div>
+                <button onclick="toggleCartDrawer(false)" style="width:2rem; height:2rem; border-radius:9999px; background:var(--slate-100); color:var(--slate-600); font-weight:700;">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+
+            <div id="cartItemsList" style="flex:1; overflow-y:auto; padding:0.5rem 0; display:flex; flex-direction:column; gap:0.75rem;"></div>
+
+            <div style="border-top:1px solid var(--slate-100); padding-top:0.75rem; display:flex; flex-direction:column; gap:0.75rem;">
+                <div>
+                    <label style="display:block; font-size:0.75rem; font-weight:600; color:var(--slate-600); margin-bottom:0.25rem;">Special Kitchen Notes (Optional)</label>
+                    <input type="text" id="orderNotes" placeholder="e.g. Less sugar, extra crispy..." style="width:100%; font-size:0.75rem; padding:0.55rem 0.75rem; border:1px solid var(--slate-200); border-radius:0.75rem; outline:none;">
+                </div>
+
+                <div style="display:flex; justify-content:space-between; align-items:center; font-size:0.875rem; font-weight:600; color:var(--slate-700);">
+                    <span>Est. Total (incl. tax)</span>
+                    <span id="drawerTotal" style="font-size:1rem; font-weight:700; color:var(--emerald-600);">$0.00</span>
+                </div>
+
+                <button onclick="submitOrder()" class="btn btn-emerald-solid btn-full" style="font-size:0.875rem; padding:0.8rem;">
+                    Confirm &amp; Send Order to Kitchen
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/customer-order.js"></script>
+</body>
+</html>

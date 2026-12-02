@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Table Bill Summary</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-light">
+
+    <!-- Header -->
+    <header class="header-light">
+        <div class="container-mobile header-row" style="padding:0;">
+            <a href="#" id="backToMenuLink" style="font-size:0.75rem; font-weight:600; color:var(--slate-600); display:inline-flex; align-items:center; gap:0.35rem;">
+                <i class="fa-solid fa-chevron-left"></i> Back to Menu
+            </a>
+            <span style="font-size:0.75rem; font-weight:700; background:var(--slate-100); color:var(--slate-700); padding:0.25rem 0.65rem; border-radius:9999px;" id="billTableNumber">Table</span>
+        </div>
+    </header>
+
+    <main class="container-mobile" style="padding-top:1.25rem; display:flex; flex-direction:column; gap:1.25rem;">
+
+        <!-- Status Card -->
+        <div class="light-card" style="text-align:center; display:flex; flex-direction:column; align-items:center; gap:0.75rem;">
+            <div style="width:3rem; height:3rem; border-radius:9999px; background:var(--emerald-100); color:var(--emerald-600); display:flex; align-items:center; justify-content:center; font-size:1.25rem;">
+                <i class="fa-solid fa-receipt"></i>
+            </div>
+            <div>
+                <span style="font-size:0.7rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400); font-weight:700;">Table Bill Summary</span>
+                <h2 style="font-size:1.5rem; font-weight:900; color:var(--slate-900); margin-top:0.15rem;" id="billOrderNumber">ORD-0000</h2>
+            </div>
+            <div id="billStatusPill" style="display:inline-flex; align-items:center; gap:0.4rem; padding:0.25rem 0.75rem; border-radius:9999px; font-size:0.75rem; font-weight:700; background:#fef3c7; color:#b45309;">
+                <span id="billStatusDot" style="width:0.5rem; height:0.5rem; border-radius:9999px; background:var(--amber-500);"></span>
+                <span id="billStatusText">PENDING</span>
+            </div>
+        </div>
+
+        <!-- Itemized Receipt Card -->
+        <div class="light-card" style="display:flex; flex-direction:column; gap:1rem;">
+            <h3 style="font-size:0.875rem; font-weight:700; color:var(--slate-900); border-bottom:1px solid var(--slate-100); padding-bottom:0.5rem;">Ordered Dishes</h3>
+
+            <div id="billItemsList" style="display:flex; flex-direction:column; gap:0.65rem;"></div>
+
+            <div style="border-top:1px dashed var(--slate-200); padding-top:0.75rem; display:flex; flex-direction:column; gap:0.4rem; font-size:0.75rem; color:var(--slate-600);">
+                <div style="display:flex; justify-content:space-between;">
+                    <span>Subtotal</span>
+                    <span style="font-weight:600; color:var(--slate-800);" id="billSubtotal">$0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between;">
+                    <span id="billTaxLabel">Tax (5.0%)</span>
+                    <span style="font-weight:600; color:var(--slate-800);" id="billTax">$0.00</span>
+                </div>
+                <div style="display:flex; justify-content:space-between; font-size:0.875rem; font-weight:700; color:var(--slate-900); padding-top:0.5rem; border-top:1px solid var(--slate-100);">
+                    <span>Total Amount</span>
+                    <span style="font-size:1rem; color:var(--emerald-600);" id="billTotal">$0.00</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Effortless Bill Splitting Section -->
+        <div class="light-card" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div style="display:flex; align-items:center; gap:0.5rem;">
+                    <i class="fa-solid fa-calculator" style="color:var(--indigo-600);"></i>
+                    <h3 style="font-size:0.875rem; font-weight:700; color:var(--slate-900);">Split Bill Conveniently</h3>
+                </div>
+                <span style="font-size:0.65rem; background:var(--indigo-50); color:var(--indigo-700); font-weight:700; padding:0.2rem 0.55rem; border-radius:9999px;">Equal Split</span>
+            </div>
+
+            <p style="font-size:0.75rem; color:var(--slate-500);">Divide this table bill equally across guests for quick independent payments.</p>
+
+            <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+                <label style="font-size:0.75rem; font-weight:600; color:var(--slate-700);">Split equally among:</label>
+                <select id="splitCountSelect" style="background:var(--slate-50); border:1px solid var(--slate-200); font-size:0.75rem; font-weight:700; color:var(--slate-800); border-radius:0.75rem; padding:0.4rem 0.75rem;">
+                    <option value="2">2 Guests</option>
+                    <option value="3">3 Guests</option>
+                    <option value="4">4 Guests</option>
+                    <option value="5">5 Guests</option>
+                </select>
+                <button onclick="calculateSplit()" class="btn btn-indigo btn-sm" style="padding:0.45rem 0.9rem;">Calculate</button>
+            </div>
+
+            <div id="splitResults" class="hidden" style="display:flex; flex-direction:column; gap:0.5rem; padding-top:0.5rem; border-top:1px solid var(--slate-100);"></div>
+        </div>
+
+        <!-- Payment Settlement & Request Bill CTA -->
+        <div class="dark-cta-card" style="display:flex; flex-direction:column; gap:0.85rem;">
+            <div style="display:flex; align-items:center; justify-content:space-between;">
+                <div>
+                    <span style="font-size:0.65rem; text-transform:uppercase; letter-spacing:0.06em; color:var(--slate-400); font-weight:700;">Payment Status</span>
+                    <h4 style="font-size:0.875rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.4rem; margin-top:0.15rem;">
+                        <i class="fa-solid fa-shield-halved" style="color:var(--emerald-400);"></i>
+                        <span id="billPaymentStatus">UNPAID</span>
+                    </h4>
+                </div>
+                <span style="font-size:1.15rem; font-weight:900; color:var(--emerald-400);" id="billFooterTotal">$0.00</span>
+            </div>
+
+            <button onclick="requestBill()" class="btn btn-emerald btn-full">
+                <i class="fa-solid fa-bell"></i>
+                <span>Notify Waiter to Collect Payment</span>
+            </button>
+        </div>
+    </main>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/customer-bill.js"></script>
+</body>
+</html>

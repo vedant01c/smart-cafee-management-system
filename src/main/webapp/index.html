@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cafe Central &amp; Bistro - QR Cafe Hub</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-hub">
+
+    <!-- Header -->
+    <header class="header-hub">
+        <div class="container-hub header-row">
+            <div class="brand-group">
+                <div class="brand-icon">
+                    <i class="fa-solid fa-qrcode"></i>
+                </div>
+                <div>
+                    <h1 class="title-xl" id="hubTenantName">Cafe Central &amp; Bistro</h1>
+                    <p class="subtitle-xs">SaaS Multi-Tenant Cafe QR Ordering Platform</p>
+                </div>
+            </div>
+
+            <div class="actions-row">
+                <a href="#" id="linkDashboard" class="btn btn-emerald">
+                    <i class="fa-solid fa-gauge-high"></i>
+                    <span>Manager Console</span>
+                </a>
+                <a href="#" id="linkAdmin" class="btn btn-indigo">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span>Menu &amp; QR Admin</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main class="container-hub main-space">
+        <div id="dbErrorBanner" class="alert-db hidden"></div>
+
+        <!-- Hero Section -->
+        <section class="hero-card">
+            <span class="hero-badge">
+                <i class="fa-solid fa-mobile-screen-button"></i> Table QR Scan Simulator
+            </span>
+            <h2 class="hero-title">Simulate Scanning Any Table QR Code</h2>
+            <p class="hero-desc">
+                Click any table below to test the instant customer ordering menu, or scan the QR codes with your phone camera on the local network (<span class="mono-accent" id="hubBaseUrl">Loading...</span>).
+            </p>
+        </section>
+
+        <!-- Table QR Code Grid -->
+        <section style="display:flex; flex-direction:column; gap:1rem;">
+            <h3 style="font-size:1rem; font-weight:700; color:#fff; display:flex; align-items:center; gap:0.5rem;">
+                <i class="fa-solid fa-chair" style="color:var(--emerald-400);"></i>
+                <span>Available Tables (Scan or Click to Test)</span>
+            </h3>
+
+            <div class="grid-3" id="hubTablesGrid">
+                <p class="subtitle-xs">Loading tables &amp; QR codes from MySQL...</p>
+            </div>
+        </section>
+    </main>
+
+    <script src="assets/js/common.js"></script>
+    <script src="assets/js/index.js"></script>
+</body>
+</html>

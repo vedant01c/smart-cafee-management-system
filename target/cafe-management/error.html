@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invalid QR Code</title>
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="theme-dark" style="display:flex; align-items:center; justify-content:center; padding:1rem;">
+
+    <div class="error-box">
+        <div style="width:4rem; height:4rem; border-radius:9999px; background:rgba(239,68,68,0.12); color:var(--red-400); border:1px solid rgba(239,68,68,0.25); display:flex; align-items:center; justify-content:center; font-size:1.5rem;">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+        </div>
+
+        <div>
+            <h2 class="title-xl">Invalid Table QR Code</h2>
+            <p class="subtitle-xs" id="errorMessage" style="margin-top:0.35rem;">
+                The scanned QR code is invalid or has expired.
+            </p>
+        </div>
+
+        <a href="#" id="backDashboardLink" class="btn btn-indigo btn-full">
+            Return to Manager Console
+        </a>
+    </div>
+
+    <script src="assets/js/common.js"></script>
+    <script>
+        const route = CafeApp.getRouteInfo();
+        document.getElementById('backDashboardLink').href = route.contextPath + '/r/' + route.tenantSlug + '/dashboard';
+        if (route.errorMsg) {
+            document.getElementById('errorMessage').textContent = route.errorMsg;
+        }
+    </script>
+</body>
+</html>
