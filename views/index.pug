@@ -1,0 +1,87 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title= title
+    style.
+      body {
+        font-family: Arial, sans-serif;
+        max-width: 700px;
+        margin: 60px auto;
+        padding: 0 20px;
+        background-color: #f5f5f5;
+        color: #333;
+      }
+      h1  { color: #2c7be5; }
+      nav { margin-top: 30px; }
+      nav a {
+        display: inline-block;
+        margin: 6px 10px 6px 0;
+        padding: 8px 18px;
+        background: #2c7be5;
+        color: #fff;
+        border-radius: 4px;
+        text-decoration: none;
+        font-size: 0.95rem;
+      }
+      nav a:hover { background: #1a5fb4; }
+      .badge {
+        display: inline-block;
+        padding: 3px 8px;
+        background: #e8f0fe;
+        color: #2c7be5;
+        border-radius: 4px;
+        font-size: 0.8rem;
+        font-family: monospace;
+      }
+  body
+    h1 🚀 #{title}
+    p.welcome
+      | Welcome to the Express.js demo app! Below are the available routes you can explore.
+    p= message
+
+    nav
+      a(href="/") 🏠 Home (/)
+      a(href="/hi") 👋 /hi
+      a(href="/welcome") 🎉 /welcome
+      a(href="/all") 🔄 /all
+      a(href="/hello") 💬 /hello
+
+    hr
+    h2 Route Reference
+    table(style="border-collapse:collapse;width:100%")
+      thead
+        tr
+          th(style="text-align:left;padding:8px;border-bottom:2px solid #ccc") Method
+          th(style="text-align:left;padding:8px;border-bottom:2px solid #ccc") Path
+          th(style="text-align:left;padding:8px;border-bottom:2px solid #ccc") Description
+      tbody
+        tr
+          td(style="padding:8px;border-bottom:1px solid #eee")
+            span.badge GET
+          td(style="padding:8px;border-bottom:1px solid #eee") /
+          td(style="padding:8px;border-bottom:1px solid #eee") Home page (this page) via Pug template
+        tr
+          td(style="padding:8px;border-bottom:1px solid #eee")
+            span.badge GET
+          td(style="padding:8px;border-bottom:1px solid #eee") /hi
+          td(style="padding:8px;border-bottom:1px solid #eee") Sends "Hi!"
+        tr
+          td(style="padding:8px;border-bottom:1px solid #eee")
+            span.badge GET
+          td(style="padding:8px;border-bottom:1px solid #eee") /welcome
+          td(style="padding:8px;border-bottom:1px solid #eee") Sends "Welcome"
+        tr
+          td(style="padding:8px;border-bottom:1px solid #eee")
+            span.badge ALL
+          td(style="padding:8px;border-bottom:1px solid #eee") /all
+          td(style="padding:8px;border-bottom:1px solid #eee") Handles GET, POST, PUT, DELETE, etc.
+        tr
+          td(style="padding:8px;border-bottom:1px solid #eee")
+            span.badge USE
+          td(style="padding:8px;border-bottom:1px solid #eee") /hello
+          td(style="padding:8px;border-bottom:1px solid #eee") Middleware route via app.use()
+
+    footer(style="margin-top:40px;font-size:0.85rem;color:#888")
+      p Built with Node.js &amp; Express.js 🟢
